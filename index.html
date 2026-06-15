@@ -1,0 +1,2494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IF/ELSE Adventure - Learn Conditional Statements!</title>
+    <style>
+        /* ===== CSS VARIABLES & THEME ===== */
+        :root {
+            --bg: #0d1117;
+            --bg-card: #151d2a;
+            --bg-card-alt: #1a2435;
+            --accent: #ff6b35;
+            --green: #00e676;
+            --cyan: #00bcd4;
+            --yellow: #ffd600;
+            --pink: #ff4081;
+            --text: #e6edf3;
+            --text-muted: #7a8ba0;
+            --border: #2a3545;
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        .bg-blobs {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-blobs .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.12;
+            animation: blobFloat 12s ease-in-out infinite alternate;
+        }
+
+        .blob:nth-child(1) {
+            width: 500px; height: 500px;
+            background: var(--accent);
+            top: -10%; left: -5%;
+            animation-delay: 0s;
+        }
+
+        .blob:nth-child(2) {
+            width: 400px; height: 400px;
+            background: var(--cyan);
+            top: 30%; right: -8%;
+            animation-delay: -4s;
+        }
+
+        .blob:nth-child(3) {
+            width: 450px; height: 450px;
+            background: var(--green);
+            bottom: -5%; left: 30%;
+            animation-delay: -8s;
+        }
+
+        @keyframes blobFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -40px) scale(1.1); }
+            100% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--border);
+            z-index: 1000;
+        }
+
+        .progress-bar .fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--yellow), var(--green));
+            transition: width 0.5s ease;
+            border-radius: 0 2px 2px 0;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 4px; left: 0; right: 0;
+            z-index: 999;
+            background: rgba(13, 17, 23, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav .logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: -0.5px;
+        }
+
+        nav .logo span {
+            color: var(--green);
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        nav .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        nav .nav-links a:hover,
+        nav .nav-links a.active {
+            color: var(--bg);
+            background: var(--accent);
+        }
+
+        .sound-toggle {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 6px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .sound-toggle:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        main {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 80px 20px 60px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            text-align: center;
+            padding: 60px 0 40px;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 107, 53, 0.15);
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 6px 18px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 6vw, 3.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--text) 0%, var(--accent) 50%, var(--yellow) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 32px;
+            font-weight: 400;
+        }
+
+        .hero .hook-question {
+            background: var(--bg-card);
+            border: 2px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 24px 32px;
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            font-weight: 700;
+            color: var(--yellow);
+            margin-bottom: 32px;
+            position: relative;
+            animation: pulseBorder 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseBorder {
+            0%, 100% { border-color: var(--accent); box-shadow: 0 0 20px rgba(255,107,53,0.1); }
+            50% { border-color: var(--yellow); box-shadow: 0 0 30px rgba(255,214,0,0.15); }
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), #ff8a50);
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 14px 36px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 8px 30px rgba(255, 107, 53, 0.5);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* ===== INTRO SECTION ===== */
+        .intro-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .intro-section h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--cyan);
+        }
+
+        .intro-section p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 650px;
+            margin: 0 auto 20px;
+        }
+
+        .intro-analogy {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .analogy-card {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 16px 20px;
+            flex: 1;
+            min-width: 200px;
+            max-width: 260px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .analogy-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .analogy-card .icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .analogy-card .label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .analogy-card .desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ===== EXAMPLE SECTIONS ===== */
+        .example-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .example-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .example-header {
+            padding: 24px 28px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .example-number {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.2rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .example-header h2 {
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .example-header p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .example-body {
+            padding: 28px;
+        }
+
+        /* Condition display */
+        .condition-display {
+            background: rgba(0, 188, 212, 0.08);
+            border: 1px solid rgba(0, 188, 212, 0.25);
+            border-radius: var(--radius-sm);
+            padding: 16px 20px;
+            margin-bottom: 24px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .condition-display .cond-label {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--cyan);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .condition-display .cond-code {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .condition-display .cond-code .keyword {
+            color: var(--accent);
+        }
+
+        .condition-display .cond-code .op {
+            color: var(--yellow);
+        }
+
+        .condition-display .cond-code .val {
+            color: var(--green);
+        }
+
+        /* Interactive area */
+        .interactive-area {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .interactive-area label {
+            display: block;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        /* Input styles */
+        .game-input {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 12px 20px;
+            width: 160px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .game-input:focus {
+            border-color: var(--accent);
+        }
+
+        /* Slider styles */
+        .slider-container {
+            position: relative;
+            padding: 10px 0 20px;
+        }
+
+        .slider-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--green);
+            margin-bottom: 8px;
+        }
+
+        .slider-value.low {
+            color: var(--pink);
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            max-width: 400px;
+            height: 10px;
+            border-radius: 5px;
+            background: linear-gradient(90deg, var(--pink) 0%, var(--yellow) 40%, var(--green) 80%);
+            outline: none;
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #fff;
+            border: 3px solid var(--accent);
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            transition: transform 0.2s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #fff;
+            border: 3px solid var(--accent);
+            cursor: pointer;
+        }
+
+        /* Toggle buttons */
+        .toggle-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .toggle-btn {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 12px 28px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btn:hover {
+            border-color: var(--accent);
+            color: var(--text);
+        }
+
+        .toggle-btn.selected {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(255, 107, 53, 0.35);
+        }
+
+        /* Battery visual */
+        .battery-visual {
+            width: 120px;
+            height: 56px;
+            border: 3px solid var(--text-muted);
+            border-radius: 8px;
+            margin: 16px auto 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .battery-visual::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 24px;
+            background: var(--text-muted);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .battery-fill {
+            height: 100%;
+            transition: width 0.4s ease, background 0.4s ease;
+            border-radius: 4px;
+        }
+
+        /* Weather visual */
+        .weather-visual {
+            font-size: 4rem;
+            margin: 12px 0;
+            animation: weatherBounce 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes weatherBounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-8px); }
+        }
+
+        /* ===== PREDICT / REVEAL MECHANIC ===== */
+        .predict-section {
+            margin-top: 24px;
+        }
+
+        .predict-question {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--yellow);
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .predict-choices {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .predict-btn {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 12px 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 180px;
+        }
+
+        .predict-btn:hover {
+            border-color: var(--yellow);
+            background: rgba(255, 214, 0, 0.08);
+        }
+
+        .predict-btn.chosen {
+            border-color: var(--yellow);
+            background: rgba(255, 214, 0, 0.15);
+            color: var(--yellow);
+            box-shadow: 0 0 16px rgba(255, 214, 0, 0.15);
+        }
+
+        .reveal-btn {
+            display: block;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--green), #00c853);
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding: 12px 32px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 230, 118, 0.3);
+            opacity: 0;
+            transform: scale(0.9);
+            pointer-events: none;
+        }
+
+        .reveal-btn.visible {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .reveal-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(0, 230, 118, 0.45);
+        }
+
+        /* Result display */
+        .result-box {
+            margin-top: 24px;
+            padding: 24px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            display: none;
+            animation: resultPop 0.5s ease;
+        }
+
+        @keyframes resultPop {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .result-box.result-if {
+            background: rgba(0, 230, 118, 0.1);
+            border: 2px solid var(--green);
+        }
+
+        .result-box.result-else {
+            background: rgba(255, 107, 53, 0.1);
+            border: 2px solid var(--accent);
+        }
+
+        .result-box .result-icon {
+            font-size: 3rem;
+            margin-bottom: 8px;
+        }
+
+        .result-box .result-text {
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .result-box .result-path {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 8px;
+            padding: 4px 14px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .result-if .result-path {
+            background: rgba(0, 230, 118, 0.2);
+            color: var(--green);
+        }
+
+        .result-else .result-path {
+            background: rgba(255, 107, 53, 0.2);
+            color: var(--accent);
+        }
+
+        .prediction-feedback {
+            margin-top: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .prediction-feedback.correct {
+            color: var(--green);
+        }
+
+        .prediction-feedback.incorrect {
+            color: var(--pink);
+        }
+
+        /* ===== COLLAPSIBLE CODE SECTIONS ===== */
+        .code-panels {
+            margin-top: 20px;
+        }
+
+        .code-tab-bar {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .code-tab {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-bottom: none;
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 8px 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .code-tab:hover {
+            color: var(--text);
+        }
+
+        .code-tab.active {
+            background: var(--bg-card-alt);
+            color: var(--cyan);
+            border-color: var(--cyan);
+        }
+
+        .code-panel-content {
+            display: none;
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) var(--radius-sm);
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .code-panel-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Flowchart styles */
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            padding: 10px 0;
+        }
+
+        .fc-node {
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .fc-start {
+            background: linear-gradient(135deg, var(--green), #00c853);
+            color: #fff;
+        }
+
+        .fc-end {
+            background: linear-gradient(135deg, var(--pink), #e91e63);
+            color: #fff;
+        }
+
+        .fc-connector {
+            width: 2px;
+            height: 20px;
+            background: var(--text-muted);
+        }
+
+        .fc-diamond-wrap {
+            position: relative;
+            width: 160px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fc-diamond {
+            width: 130px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(255, 214, 0, 0.15), rgba(255, 107, 53, 0.15));
+            border: 2px solid var(--yellow);
+            transform: rotate(0deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--yellow);
+            text-align: center;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        /* Use clip-path for diamond shape */
+        .fc-diamond-shape {
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            background: linear-gradient(135deg, rgba(255, 214, 0, 0.2), rgba(255, 107, 53, 0.2));
+            border: none;
+            width: 160px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .fc-diamond-shape::before {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            background: var(--bg-card-alt);
+        }
+
+        .fc-diamond-shape span {
+            position: relative;
+            z-index: 1;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--yellow);
+            text-align: center;
+        }
+
+        .fc-branches {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            position: relative;
+        }
+
+        .fc-branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        .fc-branch-label {
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 3px 12px;
+            border-radius: 10px;
+            margin-bottom: 4px;
+        }
+
+        .fc-branch-label.yes {
+            background: rgba(0, 230, 118, 0.2);
+            color: var(--green);
+        }
+
+        .fc-branch-label.no {
+            background: rgba(255, 107, 53, 0.2);
+            color: var(--accent);
+        }
+
+        .fc-action {
+            padding: 8px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .fc-action.yes-action {
+            background: rgba(0, 230, 118, 0.1);
+            border: 1px solid rgba(0, 230, 118, 0.3);
+            color: var(--green);
+        }
+
+        .fc-action.no-action {
+            background: rgba(255, 107, 53, 0.1);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            color: var(--accent);
+        }
+
+        /* Pseudocode & Python display */
+        .code-block {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+
+        .code-block .kw { color: var(--accent); font-weight: 700; }
+        .code-block .cond { color: var(--yellow); }
+        .code-block .str { color: var(--green); }
+        .code-block .var { color: var(--cyan); }
+        .code-block .op { color: var(--pink); }
+        .code-block .comment { color: var(--text-muted); font-style: italic; }
+
+        /* ===== BUILD YOUR OWN SECTION ===== */
+        .build-section {
+            background: var(--bg-card);
+            border: 2px solid var(--yellow);
+            border-radius: var(--radius);
+            padding: 32px;
+            margin-bottom: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .build-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--yellow), var(--green), var(--cyan));
+        }
+
+        .build-section h2 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .build-section .build-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .build-form {
+            display: grid;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .form-group input,
+        .form-group select {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-size: 1rem;
+            padding: 10px 14px;
+            outline: none;
+            transition: border-color 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--yellow);
+        }
+
+        .form-group select option {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .generate-btn {
+            background: linear-gradient(135deg, var(--yellow), #ffab00);
+            color: #000;
+            font-size: 1rem;
+            font-weight: 800;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(255, 214, 0, 0.35);
+        }
+
+        .build-output {
+            margin-top: 24px;
+            display: none;
+            animation: resultPop 0.5s ease;
+        }
+
+        .build-output.show {
+            display: block;
+        }
+
+        .build-output .output-label {
+            font-weight: 700;
+            color: var(--cyan);
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .test-area {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .test-area .form-group {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .test-btn {
+            background: var(--cyan);
+            color: #000;
+            font-weight: 700;
+            padding: 10px 24px;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .test-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .test-result {
+            margin-top: 12px;
+            padding: 14px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            text-align: center;
+            display: none;
+        }
+
+        .test-result.show {
+            display: block;
+            animation: resultPop 0.4s ease;
+        }
+
+        .test-result.if-path {
+            background: rgba(0, 230, 118, 0.1);
+            border: 1px solid var(--green);
+            color: var(--green);
+        }
+
+        .test-result.else-path {
+            background: rgba(255, 107, 53, 0.1);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+
+        /* ===== COMPLETION SECTION ===== */
+        .completion-section {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(255,107,53,0.08), rgba(0,230,118,0.08));
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            margin-bottom: 32px;
+        }
+
+        .completion-section h2 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        .completion-section p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+        }
+
+        .key-takeaways {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .takeaway {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 12px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .takeaway strong {
+            color: var(--accent);
+        }
+
+        /* ===== TOAST NOTIFICATION ===== */
+        .toast-container {
+            position: fixed;
+            top: 60px;
+            right: 20px;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .toast {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 12px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            animation: toastIn 0.4s ease, toastOut 0.4s ease 2.6s forwards;
+            max-width: 300px;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--green);
+        }
+
+        .toast.info {
+            border-left: 4px solid var(--cyan);
+        }
+
+        .toast.encourage {
+            border-left: 4px solid var(--yellow);
+        }
+
+        @keyframes toastIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes toastOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        /* ===== CONFETTI CANVAS ===== */
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+
+        footer strong {
+            color: var(--accent);
+        }
+
+        /* ===== SCROLL REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            main {
+                padding: 70px 12px 40px;
+            }
+
+            .example-body {
+                padding: 20px 16px;
+            }
+
+            .predict-btn {
+                min-width: 140px;
+                font-size: 0.85rem;
+                padding: 10px 16px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .fc-branches {
+                gap: 20px;
+            }
+
+            nav .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* ===== REDUCED MOTION ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated background blobs -->
+    <div class="bg-blobs">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <!-- Confetti canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Progress bar -->
+    <div class="progress-bar">
+        <div class="fill" id="progressFill"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">IF/<span>ELSE</span> Adventure</div>
+        <div class="nav-links">
+            <a href="#hero" class="active">Home</a>
+            <a href="#example1">Game Level</a>
+            <a href="#example2">Battery</a>
+            <a href="#example3">Weather</a>
+            <a href="#example4">Quiz</a>
+            <a href="#build">Build</a>
+        </div>
+        <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound">Sound: ON</button>
+    </nav>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <main>
+        <!-- ===== HERO SECTION ===== -->
+        <section class="hero" id="hero">
+            <div class="hero-badge">Cambridge Lower Secondary Computing</div>
+            <h1>How Do Computers Make Decisions?</h1>
+            <p class="subtitle">Discover the power of IF and ELSE &mdash; the instructions that help computers think and choose, just like you do every day!</p>
+            <div class="hook-question">
+                How does a game know when to unlock the next level?
+            </div>
+            <a href="#intro" class="btn-primary">Let's Find Out!</a>
+        </section>
+
+        <!-- ===== INTRO SECTION ===== -->
+        <section class="intro-section reveal" id="intro">
+            <h2>Every Day, You Use IF/ELSE Thinking!</h2>
+            <p>Before a computer can make decisions, you already do it naturally. Here are some everyday examples:</p>
+            <div class="intro-analogy">
+                <div class="analogy-card">
+                    <div class="icon">🌧️</div>
+                    <div class="label">IF it is raining...</div>
+                    <div class="desc">I take an umbrella. ELSE I wear sunglasses.</div>
+                </div>
+                <div class="analogy-card">
+                    <div class="icon">🚦</div>
+                    <div class="label">IF the light is red...</div>
+                    <div class="desc">I stop. ELSE I keep walking.</div>
+                </div>
+                <div class="analogy-card">
+                    <div class="icon">📚</div>
+                    <div class="label">IF I finish homework...</div>
+                    <div class="desc">I play outside. ELSE I keep studying.</div>
+                </div>
+            </div>
+            <p style="margin-top: 20px; color: var(--cyan); font-weight: 700;">Computers use IF and ELSE to make exactly the same kinds of choices. Let's try it!</p>
+        </section>
+
+        <!-- ===== EXAMPLE 1: GAME LEVEL UNLOCK ===== -->
+        <section class="example-section" id="example1">
+            <div class="example-header">
+                <div class="example-number" style="background: linear-gradient(135deg, var(--accent), #ff8a50);">1</div>
+                <div>
+                    <h2>Game Level Unlock</h2>
+                    <p>Can you unlock the next level?</p>
+                </div>
+            </div>
+            <div class="example-body">
+                <!-- Condition display -->
+                <div class="condition-display">
+                    <div class="cond-label">Condition Being Checked</div>
+                    <div class="cond-code">
+                        <span class="keyword">IF</span> score <span class="op">&gt;=</span> <span class="val">100</span> <span class="keyword">THEN</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;Unlock next level<br>
+                        <span class="keyword">ELSE</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;Keep playing
+                    </div>
+                </div>
+
+                <!-- Interactive area -->
+                <div class="interactive-area">
+                    <label for="scoreInput">Enter your score:</label>
+                    <input type="number" id="scoreInput" class="game-input" min="0" max="500" value="" placeholder="0-500">
+                </div>
+
+                <!-- Predict & Reveal -->
+                <div class="predict-section" id="predict1">
+                    <div class="predict-question">What do you think will happen?</div>
+                    <div class="predict-choices">
+                        <button class="predict-btn" data-predict="if" onclick="makePrediction(1, 'if')">Level Unlocked!</button>
+                        <button class="predict-btn" data-predict="else" onclick="makePrediction(1, 'else')">Keep Playing</button>
+                    </div>
+                    <button class="reveal-btn" id="reveal1" onclick="revealResult(1)">Reveal the Computer's Decision!</button>
+                </div>
+
+                <!-- Result -->
+                <div class="result-box" id="result1"></div>
+
+                <!-- Code panels -->
+                <div class="code-panels">
+                    <div class="code-tab-bar">
+                        <button class="code-tab active" onclick="showTab(1, 'flowchart')">Flowchart</button>
+                        <button class="code-tab" onclick="showTab(1, 'pseudocode')">Pseudocode</button>
+                        <button class="code-tab" onclick="showTab(1, 'python')">Python</button>
+                    </div>
+                    <div class="code-panel-content active" id="panel1-flowchart">
+                        <div class="flowchart">
+                            <div class="fc-node fc-start">START</div>
+                            <div class="fc-connector"></div>
+                            <div class="fc-diamond-shape"><span>score &gt;= 100?</span></div>
+                            <div class="fc-connector"></div>
+                            <div class="fc-branches">
+                                <div class="fc-branch">
+                                    <div class="fc-branch-label yes">YES</div>
+                                    <div class="fc-connector"></div>
+                                    <div class="fc-action yes-action">Unlock next level</div>
+                                </div>
+                                <div class="fc-branch">
+                                    <div class="fc-branch-label no">NO</div>
+                                    <div class="fc-connector"></div>
+                                    <div class="fc-action no-action">Keep playing</div>
+                                </div>
+                            </div>
+                            <div class="fc-connector"></div>
+                            <div class="fc-node fc-end">END</div>
+                        </div>
+                    </div>
+                    <div class="code-panel-content" id="panel1-pseudocode">
+                        <div class="code-block">
+<span class="kw">START</span><br>
+<br>
+<span class="kw">IF</span> <span class="var">score</span> <span class="op">&gt;=</span> <span class="val">100</span> <span class="kw">THEN</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">Unlock next level</span><br>
+<span class="kw">ELSE</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">Keep playing</span><br>
+<span class="kw">END IF</span><br>
+<br>
+<span class="kw">END</span>
+                        </div>
+                    </div>
+                    <div class="code-panel-content" id="panel1-python">
+                        <div class="code-block">
+<span class="var">score</span> <span class="op">=</span> <span class="val">120</span>  <span class="comment"># Try changing this value!</span><br>
+<br>
+<span class="kw">if</span> <span class="var">score</span> <span class="op">&gt;=</span> <span class="val">100</span>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="builtin">print</span>(<span class="str">"Level Unlocked!"</span>)<br>
+<span class="kw">else</span>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="builtin">print</span>(<span class="str">"Keep Playing!"</span>)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== EXAMPLE 2: PHONE BATTERY SAVER ===== -->
+        <section class="example-section" id="example2">
+            <div class="example-header">
+                <div class="example-number" style="background: linear-gradient(135deg, var(--green), #00c853);">2</div>
+                <div>
+                    <h2>Phone Battery Saver</h2>
+                    <p>Will Battery Saver turn on?</p>
+                </div>
+            </div>
+            <div class="example-body">
+                <div class="condition-display">
+                    <div class="cond-label">Condition Being Checked</div>
+                    <div class="cond-code">
+                        <span class="keyword">IF</span> battery <span class="op">&lt;</span> <span class="val">20</span> <span class="keyword">THEN</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;Battery Saver ON<br>
+                        <span class="keyword">ELSE</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;Battery Saver OFF
+                    </div>
+                </div>
+
+                <div class="interactive-area">
+                    <label for="batterySlider">Adjust the battery level:</label>
+                    <div class="slider-container">
+                        <div class="slider-value" id="batteryValue">50%</div>
+                        <input type="range" id="batterySlider" min="0" max="100" value="50" oninput="updateBattery(this.value)">
+                    </div>
+                    <div class="battery-visual">
+                        <div class="battery-fill" id="batteryFill" style="width: 50%; background: var(--green);"></div>
+                    </div>
+                </div>
+
+                <div class="predict-section" id="predict2">
+                    <div class="predict-question">What do you think will happen?</div>
+                    <div class="predict-choices">
+                        <button class="predict-btn" data-predict="if" onclick="makePrediction(2, 'if')">Battery Saver ON</button>
+                        <button class="predict-btn" data-predict="else" onclick="makePrediction(2, 'else')">Battery Saver OFF</button>
+                    </div>
+                    <button class="reveal-btn" id="reveal2" onclick="revealResult(2)">Reveal the Computer's Decision!</button>
+                </div>
+
+                <div class="result-box" id="result2"></div>
+
+                <div class="code-panels">
+                    <div class="code-tab-bar">
+                        <button class="code-tab active" onclick="showTab(2, 'flowchart')">Flowchart</button>
+                        <button class="code-tab" onclick="showTab(2, 'pseudocode')">Pseudocode</button>
+                        <button class="code-tab" onclick="showTab(2, 'python')">Python</button>
+                    </div>
+                    <div class="code-panel-content active" id="panel2-flowchart">
+                        <div class="flowchart">
+                            <div class="fc-node fc-start">START</div>
+                            <div class="fc-connector"></div>
+                            <div class="fc-diamond-shape"><span>battery &lt; 20?</span></div>
+                            <div class="fc-connector"></div>
+                            <div class="fc-branches">
+                                <div class="fc-branch">
+                                    <div class="fc-branch-label yes">YES</div>
+                                    <div class="fc-connector"></div>
+                                    <div class="fc-action yes-action">Battery Saver ON</div>
+                                </div>
+                                <div class="fc-branch">
+                                    <div class="fc-branch-label no">NO</div>
+                                    <div class="fc-connector"></div>
+                                    <div class="fc-action no-action">Battery Saver OFF</div>
+                                </div>
+                            </div>
+                            <div class="fc-connector"></div>
+                            <div class="fc-node fc-end">END</div>
+                        </div>
+                    </div>
+                    <div class="code-panel-content" id="panel2-pseudocode">
+                        <div class="code-block">
+<span class="kw">START</span><br>
+<br>
+<span class="kw">IF</span> <span class="var">battery</span> <span class="op">&lt;</span> <span class="val">20</span> <span class="kw">THEN</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">Turn Battery Saver ON</span><br>
+<span class="kw">ELSE</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">Keep Battery Saver OFF</span><br>
+<span class="kw">END IF</span><br>
+<br>
+<span class="kw">END</span>
+                        </div>
+                    </div>
+                    <div class="code-panel-content" id="panel2-python">
+                        <div class="code-block">
+<span class="var">battery</span> <span class="op">=</span> <span class="val">15</span>  <span class="comment"># Try changing this value!</span><br>
+<br>
+<span class="kw">if</span> <span class="var">battery</span> <span class="op">&lt;</span> <span class="val">20</span>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="builtin">print</span>(<span class="str">"Battery Saver ON"</span>)<br>
+<span class="kw">else</span>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="builtin">print</span>(<span class="str">"Battery Saver OFF"</span>)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== EXAMPLE 3: WEATHER DECISION ===== -->
+        <section class="example-section" id="example3">
+            <div class="example-header">
+                <div class="example-number" style="background: linear-gradient(135deg, var(--cyan), #0097a7);">3</div>
+                <div>
+                    <h2>Weather Decision</h2>
+                    <p>Should you take an umbrella?</p>
+                </div>
+            </div>
+            <div class="example-body">
+                <div class="condition-display">
+                    <div class="cond-label">Condition Being Checked</div>
+                    <div class="cond-code">
+                        <span class="keyword">IF</span> <span class="var">raining</span> <span class="op">==</span> <span class="val">True</span> <span class="keyword">THEN</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;Take an umbrella<br>
+                        <span class="keyword">ELSE</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;Enjoy your day
+                    </div>
+                </div>
+
+                <div class="interactive-area">
+                    <label>What is the weather like?</label>
+                    <div class="toggle-group">
+                        <button class="toggle-btn" id="rainYes" onclick="setWeather(true)">It's Raining</button>
+                        <button class="toggle-btn" id="rainNo" onclick="setWeather(false)">It's Not Raining</button>
+                    </div>
+                    <div class="weather-visual" id="weatherIcon">🌤️</div>
+                </div>
+
+                <div class="predict-section" id="predict3">
+                    <div class="predict-question">What do you think the computer will decide?</div>
+                    <div class="predict-choices">
+                        <button class="predict-btn" data-predict="if" onclick="makePrediction(3, 'if')">Take an Umbrella</button>
+                        <button class="predict-btn" data-predict="else" onclick="makePrediction(3, 'else')">Enjoy Your Day</button>
+                    </div>
+                    <button class="reveal-btn" id="reveal3" onclick="revealResult(3)">Reveal the Computer's Decision!</button>
+                </div>
+
+                <div class="result-box" id="result3"></div>
+
+                <div class="code-panels">
+                    <div class="code-tab-bar">
+                        <button class="code-tab active" onclick="showTab(3, 'flowchart')">Flowchart</button>
+                        <button class="code-tab" onclick="showTab(3, 'pseudocode')">Pseudocode</button>
+                        <button class="code-tab" onclick="showTab(3, 'python')">Python</button>
+                    </div>
+                    <div class="code-panel-content active" id="panel3-flowchart">
+                        <div class="flowchart">
+                            <div class="fc-node fc-start">START</div>
+                            <div class="fc-connector"></div>
+                            <div class="fc-diamond-shape"><span>Is it raining?</span></div>
+                            <div class="fc-connector"></div>
+                            <div class="fc-branches">
+                                <div class="fc-branch">
+                                    <div class="fc-branch-label yes">YES</div>
+                                    <div class="fc-connector"></div>
+                                    <div class="fc-action yes-action">Take an umbrella</div>
+                                </div>
+                                <div class="fc-branch">
+                                    <div class="fc-branch-label no">NO</div>
+                                    <div class="fc-connector"></div>
+                                    <div class="fc-action no-action">Enjoy your day</div>
+                                </div>
+                            </div>
+                            <div class="fc-connector"></div>
+                            <div class="fc-node fc-end">END</div>
+                        </div>
+                    </div>
+                    <div class="code-panel-content" id="panel3-pseudocode">
+                        <div class="code-block">
+<span class="kw">START</span><br>
+<br>
+<span class="kw">IF</span> <span class="var">raining</span> <span class="op">==</span> <span class="val">True</span> <span class="kw">THEN</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">Take an umbrella</span><br>
+<span class="kw">ELSE</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">Enjoy your day</span><br>
+<span class="kw">END IF</span><br>
+<br>
+<span class="kw">END</span>
+                        </div>
+                    </div>
+                    <div class="code-panel-content" id="panel3-python">
+                        <div class="code-block">
+<span class="var">raining</span> <span class="op">=</span> <span class="val">True</span>  <span class="comment"># Try changing to False!</span><br>
+<br>
+<span class="kw">if</span> <span class="var">raining</span> <span class="op">==</span> <span class="val">True</span>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="builtin">print</span>(<span class="str">"Take an umbrella"</span>)<br>
+<span class="kw">else</span>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="builtin">print</span>(<span class="str">"Enjoy your day"</span>)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== EXAMPLE 4: QUIZ QUESTION ===== -->
+        <section class="example-section" id="example4">
+            <div class="example-header">
+                <div class="example-number" style="background: linear-gradient(135deg, var(--yellow), #ffab00); color: #000;">4</div>
+                <div>
+                    <h2>Quiz Challenge</h2>
+                    <p>Can you get the right answer?</p>
+                </div>
+            </div>
+            <div class="example-body">
+                <div class="condition-display">
+                    <div class="cond-label">Condition Being Checked</div>
+                    <div class="cond-code">
+                        <span class="keyword">IF</span> <span class="var">answer</span> <span class="op">==</span> <span class="val">56</span> <span class="keyword">THEN</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;Correct! Well done!<br>
+                        <span class="keyword">ELSE</span><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;Try again
+                    </div>
+                </div>
+
+                <div class="interactive-area">
+                    <label for="quizInput">What is 7 x 8?</label>
+                    <input type="number" id="quizInput" class="game-input" placeholder="?">
+                </div>
+
+                <div class="predict-section" id="predict4">
+                    <div class="predict-question">What do you think the computer will say?</div>
+                    <div class="predict-choices">
+                        <button class="predict-btn" data-predict="if" onclick="makePrediction(4, 'if')">Correct! Well done!</button>
+                        <button class="predict-btn" data-predict="else" onclick="makePrediction(4, 'else')">Try again</button>
+                    </div>
+                    <button class="reveal-btn" id="reveal4" onclick="revealResult(4)">Reveal the Computer's Decision!</button>
+                </div>
+
+                <div class="result-box" id="result4"></div>
+
+                <div class="code-panels">
+                    <div class="code-tab-bar">
+                        <button class="code-tab active" onclick="showTab(4, 'flowchart')">Flowchart</button>
+                        <button class="code-tab" onclick="showTab(4, 'pseudocode')">Pseudocode</button>
+                        <button class="code-tab" onclick="showTab(4, 'python')">Python</button>
+                    </div>
+                    <div class="code-panel-content active" id="panel4-flowchart">
+                        <div class="flowchart">
+                            <div class="fc-node fc-start">START</div>
+                            <div class="fc-connector"></div>
+                            <div class="fc-diamond-shape"><span>answer == 56?</span></div>
+                            <div class="fc-connector"></div>
+                            <div class="fc-branches">
+                                <div class="fc-branch">
+                                    <div class="fc-branch-label yes">YES</div>
+                                    <div class="fc-connector"></div>
+                                    <div class="fc-action yes-action">Correct! Well done!</div>
+                                </div>
+                                <div class="fc-branch">
+                                    <div class="fc-branch-label no">NO</div>
+                                    <div class="fc-connector"></div>
+                                    <div class="fc-action no-action">Try again</div>
+                                </div>
+                            </div>
+                            <div class="fc-connector"></div>
+                            <div class="fc-node fc-end">END</div>
+                        </div>
+                    </div>
+                    <div class="code-panel-content" id="panel4-pseudocode">
+                        <div class="code-block">
+<span class="kw">START</span><br>
+<br>
+<span class="kw">IF</span> <span class="var">answer</span> <span class="op">==</span> <span class="val">56</span> <span class="kw">THEN</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">Correct! Well done!</span><br>
+<span class="kw">ELSE</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">Try again</span><br>
+<span class="kw">END IF</span><br>
+<br>
+<span class="kw">END</span>
+                        </div>
+                    </div>
+                    <div class="code-panel-content" id="panel4-python">
+                        <div class="code-block">
+<span class="var">answer</span> <span class="op">=</span> <span class="val">56</span>  <span class="comment"># 7 x 8 = 56</span><br>
+<br>
+<span class="kw">if</span> <span class="var">answer</span> <span class="op">==</span> <span class="val">56</span>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="builtin">print</span>(<span class="str">"Correct! Well done!"</span>)<br>
+<span class="kw">else</span>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="builtin">print</span>(<span class="str">"Try again"</span>)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== BUILD YOUR OWN DECISION ===== -->
+        <section class="build-section reveal" id="build">
+            <h2>Build Your Own Decision!</h2>
+            <p class="build-subtitle">Now it's your turn. Create your own IF/ELSE statement and see the computer follow your instructions!</p>
+
+            <div class="build-form">
+                <div class="form-group">
+                    <label for="buildScenario">Choose a situation:</label>
+                    <select id="buildScenario" onchange="updateBuildScenario()">
+                        <option value="custom">Create your own...</option>
+                        <option value="homework">Should I go out to play?</option>
+                        <option value="temperature">Should I wear a jacket?</option>
+                        <option value="login">Can I log in?</option>
+                        <option value="exam">Did I pass the test?</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="buildVar">Variable name:</label>
+                        <input type="text" id="buildVar" placeholder="e.g. score" maxlength="20">
+                    </div>
+                    <div class="form-group">
+                        <label for="buildOp">Condition:</label>
+                        <select id="buildOp">
+                            <option value=">=">&gt;= (greater than or equal)</option>
+                            <option value="<=">&lt;= (less than or equal)</option>
+                            <option value=">">&gt; (greater than)</option>
+                            <option value="<">&lt; (less than)</option>
+                            <option value="==">== (equal to)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="buildVal">Value to compare:</label>
+                        <input type="text" id="buildVal" placeholder="e.g. 100">
+                    </div>
+                    <div class="form-group">
+                        <label for="buildTestVal">Test value:</label>
+                        <input type="text" id="buildTestVal" placeholder="e.g. 120">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="buildIfAction">IF action (when condition is TRUE):</label>
+                        <input type="text" id="buildIfAction" placeholder="e.g. Level Unlocked!" maxlength="50">
+                    </div>
+                    <div class="form-group">
+                        <label for="buildElseAction">ELSE action (when condition is FALSE):</label>
+                        <input type="text" id="buildElseAction" placeholder="e.g. Keep Playing" maxlength="50">
+                    </div>
+                </div>
+
+                <button class="generate-btn" onclick="generateBuildCode()">Generate My IF/ELSE Code!</button>
+            </div>
+
+            <div class="build-output" id="buildOutput">
+                <div class="output-label">Your Pseudocode</div>
+                <div class="code-block" id="buildPseudo"></div>
+
+                <div class="output-label" style="margin-top: 20px;">Your Python Code</div>
+                <div class="code-block" id="buildPython"></div>
+
+                <div class="test-area">
+                    <div class="form-group">
+                        <label for="buildTestInput">Test with a value:</label>
+                        <input type="text" id="buildTestInput" placeholder="Enter a number">
+                    </div>
+                    <button class="test-btn" onclick="testBuildCode()">Test It!</button>
+                </div>
+                <div class="test-result" id="buildTestResult"></div>
+            </div>
+        </section>
+
+        <!-- ===== COMPLETION SECTION ===== -->
+        <section class="completion-section reveal" id="completion">
+            <h2>You Are Thinking Like a Programmer!</h2>
+            <p>You've learned how computers make decisions using IF and ELSE. These are the building blocks of every program, game, and app!</p>
+            <div class="key-takeaways">
+                <div class="takeaway"><strong>IF</strong> checks a condition</div>
+                <div class="takeaway"><strong>ELSE</strong> gives an alternative</div>
+                <div class="takeaway">Conditions use <strong>operators</strong> like &gt;, &lt;, ==, &gt;=, &lt;=</div>
+                <div class="takeaway">The computer picks <strong>only one path</strong></div>
+                <div class="takeaway"><strong>Flowcharts</strong> help us plan decisions</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>IF/ELSE Adventure &mdash; Built for <strong>Cambridge Lower Secondary Computing</strong> students.</p>
+        <p style="margin-top: 4px;">Keep exploring. Keep coding. Keep thinking like a computer!</p>
+    </footer>
+
+    <script>
+        /* ================================================================
+           IF/ELSE ADVENTURE - Interactive Educational Website
+           For Cambridge Lower Secondary Computing - Grade 7
+           ================================================================ */
+
+        // ===== STATE MANAGEMENT =====
+        // Track predictions and completion for each example
+        var exampleState = {
+            1: { prediction: null, revealed: false, inputReady: false },
+            2: { prediction: null, revealed: false, inputReady: true },
+            3: { prediction: null, revealed: false, inputReady: false, raining: null },
+            4: { prediction: null, revealed: false, inputReady: false }
+        };
+
+        var soundEnabled = true;
+        var audioCtx = null;
+
+        // ===== SOUND SYSTEM =====
+        // Generate simple sounds using Web Audio API
+        function getAudioCtx() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                var ctx = getAudioCtx();
+                var osc = ctx.createOscillator();
+                var gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                switch(type) {
+                    case 'click':
+                        osc.frequency.setValueAtTime(600, ctx.currentTime);
+                        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
+                        osc.start(ctx.currentTime);
+                        osc.stop(ctx.currentTime + 0.1);
+                        break;
+                    case 'correct':
+                        osc.frequency.setValueAtTime(523, ctx.currentTime);
+                        osc.frequency.setValueAtTime(659, ctx.currentTime + 0.12);
+                        osc.frequency.setValueAtTime(784, ctx.currentTime + 0.24);
+                        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+                        osc.start(ctx.currentTime);
+                        osc.stop(ctx.currentTime + 0.5);
+                        break;
+                    case 'wrong':
+                        osc.frequency.setValueAtTime(300, ctx.currentTime);
+                        osc.frequency.setValueAtTime(220, ctx.currentTime + 0.15);
+                        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+                        osc.start(ctx.currentTime);
+                        osc.stop(ctx.currentTime + 0.35);
+                        break;
+                    case 'reveal':
+                        osc.frequency.setValueAtTime(400, ctx.currentTime);
+                        osc.frequency.exponentialRampToValueAtTime(900, ctx.currentTime + 0.25);
+                        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+                        osc.start(ctx.currentTime);
+                        osc.stop(ctx.currentTime + 0.4);
+                        break;
+                    case 'success':
+                        // Play a little ascending melody
+                        var notes = [523, 659, 784, 1047];
+                        notes.forEach(function(freq, i) {
+                            var o = ctx.createOscillator();
+                            var g = ctx.createGain();
+                            o.connect(g);
+                            g.connect(ctx.destination);
+                            o.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.12);
+                            g.gain.setValueAtTime(0.15, ctx.currentTime + i * 0.12);
+                            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.12 + 0.3);
+                            o.start(ctx.currentTime + i * 0.12);
+                            o.stop(ctx.currentTime + i * 0.12 + 0.3);
+                        });
+                        break;
+                }
+            } catch(e) {
+                // Audio not supported - fail silently
+            }
+        }
+
+        // Sound toggle button
+        document.getElementById('soundToggle').addEventListener('click', function() {
+            soundEnabled = !soundEnabled;
+            this.textContent = soundEnabled ? 'Sound: ON' : 'Sound: OFF';
+            playSound('click');
+        });
+
+        // ===== TOAST NOTIFICATION SYSTEM =====
+        function showToast(message, type) {
+            type = type || 'info';
+            var container = document.getElementById('toastContainer');
+            var toast = document.createElement('div');
+            toast.className = 'toast ' + type;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            // Remove after 3 seconds
+            setTimeout(function() {
+                if (toast.parentNode) {
+                    toast.parentNode.removeChild(toast);
+                }
+            }, 3000);
+        }
+
+        // ===== CONFETTI SYSTEM =====
+        var confettiCanvas = document.getElementById('confetti-canvas');
+        var confettiCtx = confettiCanvas.getContext('2d');
+        var confettiParticles = [];
+        var confettiAnimating = false;
+
+        function resizeConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        resizeConfetti();
+        window.addEventListener('resize', resizeConfetti);
+
+        function launchConfetti() {
+            confettiParticles = [];
+            var colors = ['#ff6b35', '#00e676', '#ffd600', '#00bcd4', '#ff4081', '#ffffff'];
+            for (var i = 0; i < 80; i++) {
+                confettiParticles.push({
+                    x: Math.random() * confettiCanvas.width,
+                    y: -20 - Math.random() * 100,
+                    w: 6 + Math.random() * 6,
+                    h: 4 + Math.random() * 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 4,
+                    vy: 2 + Math.random() * 4,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10,
+                    opacity: 1
+                });
+            }
+            if (!confettiAnimating) {
+                confettiAnimating = true;
+                animateConfetti();
+            }
+        }
+
+        function animateConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            var alive = false;
+            confettiParticles.forEach(function(p) {
+                if (p.opacity <= 0) return;
+                alive = true;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.1;
+                p.rotation += p.rotationSpeed;
+                if (p.y > confettiCanvas.height) {
+                    p.opacity -= 0.02;
+                }
+                confettiCtx.save();
+                confettiCtx.translate(p.x, p.y);
+                confettiCtx.rotate(p.rotation * Math.PI / 180);
+                confettiCtx.globalAlpha = Math.max(0, p.opacity);
+                confettiCtx.fillStyle = p.color;
+                confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                confettiCtx.restore();
+            });
+            if (alive) {
+                requestAnimationFrame(animateConfetti);
+            } else {
+                confettiAnimating = false;
+                confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            }
+        }
+
+        // ===== PROGRESS TRACKING =====
+        var completedSections = new Set();
+
+        function markCompleted(num) {
+            completedSections.add(num);
+            updateProgress();
+        }
+
+        function updateProgress() {
+            var total = 5; // 4 examples + 1 build
+            var done = completedSections.size;
+            var pct = Math.min(100, (done / total) * 100);
+            document.getElementById('progressFill').style.width = pct + '%';
+        }
+
+        // ===== SCROLL ANIMATIONS =====
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Observe all elements with reveal class and example sections
+        document.querySelectorAll('.reveal, .example-section').forEach(function(el) {
+            observer.observe(el);
+        });
+
+        // ===== NAV ACTIVE STATE =====
+        var navLinks = document.querySelectorAll('.nav-links a');
+        var sections = document.querySelectorAll('section[id]');
+
+        window.addEventListener('scroll', function() {
+            var scrollPos = window.scrollY + 100;
+            sections.forEach(function(section) {
+                if (scrollPos >= section.offsetTop && scrollPos < section.offsetTop + section.offsetHeight) {
+                    var id = section.getAttribute('id');
+                    navLinks.forEach(function(link) {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + id) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+
+        // ===== EXAMPLE 1: GAME LEVEL UNLOCK =====
+        var scoreInput = document.getElementById('scoreInput');
+        scoreInput.addEventListener('input', function() {
+            exampleState[1].inputReady = this.value !== '';
+            resetPrediction(1);
+        });
+
+        // ===== EXAMPLE 2: PHONE BATTERY =====
+        function updateBattery(val) {
+            var valueEl = document.getElementById('batteryValue');
+            var fillEl = document.getElementById('batteryFill');
+            valueEl.textContent = val + '%';
+            fillEl.style.width = val + '%';
+
+            // Color based on level
+            if (val < 20) {
+                fillEl.style.background = 'var(--pink)';
+                valueEl.classList.add('low');
+            } else if (val < 50) {
+                fillEl.style.background = 'var(--yellow)';
+                valueEl.classList.remove('low');
+            } else {
+                fillEl.style.background = 'var(--green)';
+                valueEl.classList.remove('low');
+            }
+
+            exampleState[2].inputReady = true;
+            resetPrediction(2);
+        }
+
+        // ===== EXAMPLE 3: WEATHER =====
+        function setWeather(isRaining) {
+            exampleState[3].raining = isRaining;
+            exampleState[3].inputReady = true;
+
+            var yesBtn = document.getElementById('rainYes');
+            var noBtn = document.getElementById('rainNo');
+            var icon = document.getElementById('weatherIcon');
+
+            yesBtn.classList.toggle('selected', isRaining);
+            noBtn.classList.toggle('selected', !isRaining);
+            icon.textContent = isRaining ? '🌧️' : '🌤️';
+
+            resetPrediction(3);
+        }
+
+        // ===== EXAMPLE 4: QUIZ =====
+        var quizInput = document.getElementById('quizInput');
+        quizInput.addEventListener('input', function() {
+            exampleState[4].inputReady = this.value !== '';
+            resetPrediction(4);
+        });
+
+        // ===== PREDICTION SYSTEM =====
+        function makePrediction(exampleNum, prediction) {
+            // Check input is ready
+            if (!exampleState[exampleNum].inputReady) {
+                showToast('Set the value first, then predict!', 'info');
+                return;
+            }
+
+            playSound('click');
+
+            // Clear previous selections
+            var section = document.getElementById('predict' + exampleNum);
+            var btns = section.querySelectorAll('.predict-btn');
+            btns.forEach(function(btn) {
+                btn.classList.remove('chosen');
+                if (btn.getAttribute('data-predict') === prediction) {
+                    btn.classList.add('chosen');
+                }
+            });
+
+            exampleState[exampleNum].prediction = prediction;
+
+            // Show reveal button
+            var revealBtn = document.getElementById('reveal' + exampleNum);
+            revealBtn.classList.add('visible');
+
+            showToast('Great thinking! Now reveal the answer!', 'encourage');
+        }
+
+        function resetPrediction(exampleNum) {
+            exampleState[exampleNum].prediction = null;
+            exampleState[exampleNum].revealed = false;
+
+            var section = document.getElementById('predict' + exampleNum);
+            var btns = section.querySelectorAll('.predict-btn');
+            btns.forEach(function(btn) { btn.classList.remove('chosen'); });
+
+            var revealBtn = document.getElementById('reveal' + exampleNum);
+            revealBtn.classList.remove('visible');
+
+            var resultBox = document.getElementById('result' + exampleNum);
+            resultBox.classList.remove('show');
+            resultBox.style.display = 'none';
+        }
+
+        // ===== REVEAL RESULT =====
+        function revealResult(exampleNum) {
+            var state = exampleState[exampleNum];
+            if (!state.prediction) {
+                showToast('Make your prediction first!', 'info');
+                return;
+            }
+
+            state.revealed = true;
+            playSound('reveal');
+
+            var actualResult = ''; // 'if' or 'else'
+            var resultText = '';
+            var resultIcon = '';
+
+            switch(exampleNum) {
+                case 1: // Game Level
+                    var score = parseInt(scoreInput.value) || 0;
+                    if (score >= 100) {
+                        actualResult = 'if';
+                        resultText = 'Level Unlocked!';
+                        resultIcon = '🎉';
+                    } else {
+                        actualResult = 'else';
+                        resultText = 'Keep Playing!';
+                        resultIcon = '💪';
+                    }
+                    break;
+
+                case 2: // Battery
+                    var battery = parseInt(document.getElementById('batterySlider').value);
+                    if (battery < 20) {
+                        actualResult = 'if';
+                        resultText = 'Battery Saver ON!';
+                        resultIcon = '🔋';
+                    } else {
+                        actualResult = 'else';
+                        resultText = 'Battery Saver OFF';
+                        resultIcon = '✅';
+                    }
+                    break;
+
+                case 3: // Weather
+                    if (state.raining === true) {
+                        actualResult = 'if';
+                        resultText = 'Take an Umbrella!';
+                        resultIcon = '☂️';
+                    } else {
+                        actualResult = 'else';
+                        resultText = 'Enjoy Your Day!';
+                        resultIcon = '☀️';
+                    }
+                    break;
+
+                case 4: // Quiz
+                    var answer = parseInt(quizInput.value);
+                    if (answer === 56) {
+                        actualResult = 'if';
+                        resultText = 'Correct! Well done!';
+                        resultIcon = '🏆';
+                    } else {
+                        actualResult = 'else';
+                        resultText = 'Try again! (Hint: 7 x 8 = ?)';
+                        resultIcon = '🤔';
+                    }
+                    break;
+            }
+
+            // Build result HTML
+            var resultBox = document.getElementById('result' + exampleNum);
+            var isIfPath = actualResult === 'if';
+            var pathLabel = isIfPath ? 'IF path taken' : 'ELSE path taken';
+
+            var feedback = '';
+            var predictedCorrectly = state.prediction === actualResult;
+            if (predictedCorrectly) {
+                feedback = '<div class="prediction-feedback correct">You predicted correctly! You are thinking like a programmer!</div>';
+                playSound('correct');
+                launchConfetti();
+            } else {
+                feedback = '<div class="prediction-feedback incorrect">Not quite! But that\'s how we learn. The computer followed the IF/ELSE rule!</div>';
+                playSound('wrong');
+            }
+
+            resultBox.innerHTML =
+                '<div class="result-icon">' + resultIcon + '</div>' +
+                '<div class="result-text">' + resultText + '</div>' +
+                '<div class="result-path">' + pathLabel + '</div>' +
+                feedback;
+
+            resultBox.className = 'result-box show result-' + actualResult;
+            resultBox.style.display = 'block';
+
+            // Mark section complete
+            markCompleted(exampleNum);
+
+            if (predictedCorrectly) {
+                showToast('Excellent prediction! You got it right!', 'success');
+            } else {
+                showToast('Don\'t worry — learning from mistakes is programming too!', 'encourage');
+            }
+        }
+
+        // ===== CODE TABS =====
+        function showTab(exampleNum, tabName) {
+            playSound('click');
+
+            // Update tab buttons
+            var section = document.getElementById('example' + exampleNum) || document.getElementById('build');
+            var tabs = section.querySelectorAll('.code-tab');
+            var panels = section.querySelectorAll('.code-panel-content');
+
+            var tabMap = { 'flowchart': 0, 'pseudocode': 1, 'python': 2 };
+
+            tabs.forEach(function(tab, i) {
+                tab.classList.remove('active');
+                panels[i].classList.remove('active');
+            });
+
+            var idx = tabMap[tabName];
+            if (idx !== undefined) {
+                tabs[idx].classList.add('active');
+                panels[idx].classList.add('active');
+            }
+        }
+
+        // ===== BUILD YOUR OWN DECISION =====
+        // Pre-fill scenarios
+        var scenarios = {
+            custom: { var: '', op: '>=', val: '', ifAction: '', elseAction: '', testVal: '' },
+            homework: { var: 'homework_done', op: '==', val: 'True', ifAction: 'Go out and play!', elseAction: 'Finish homework first', testVal: 'True' },
+            temperature: { var: 'temperature', op: '<', val: '15', ifAction: 'Wear a jacket!', elseAction: 'T-shirt weather!', testVal: '10' },
+            login: { var: 'password', op: '==', val: 'secret123', ifAction: 'Access granted!', elseAction: 'Wrong password!', testVal: 'hello' },
+            exam: { var: 'score', op: '>=', val: '50', ifAction: 'You passed!', elseAction: 'Try again next time', testVal: '72' }
+        };
+
+        function updateBuildScenario() {
+            var select = document.getElementById('buildScenario');
+            var data = scenarios[select.value];
+            if (!data) return;
+
+            document.getElementById('buildVar').value = data.var;
+            document.getElementById('buildOp').value = data.op;
+            document.getElementById('buildVal').value = data.val;
+            document.getElementById('buildIfAction').value = data.ifAction;
+            document.getElementById('buildElseAction').value = data.elseAction;
+            document.getElementById('buildTestVal').value = data.testVal;
+
+            // Hide previous output
+            document.getElementById('buildOutput').classList.remove('show');
+        }
+
+        function generateBuildCode() {
+            var varName = document.getElementById('buildVar').value.trim();
+            var op = document.getElementById('buildOp').value;
+            var val = document.getElementById('buildVal').value.trim();
+            var ifAction = document.getElementById('buildIfAction').value.trim();
+            var elseAction = document.getElementById('buildElseAction').value.trim();
+
+            // Validation
+            if (!varName || !val || !ifAction || !elseAction) {
+                showToast('Please fill in all fields to generate your code!', 'info');
+                return;
+            }
+
+            // Sanitize variable name (replace spaces with underscores, remove special chars)
+            varName = varName.replace(/[^a-zA-Z0-9_]/g, '_');
+
+            playSound('success');
+
+            // Generate pseudocode
+            var opDisplay = op;
+            var pseudoHtml =
+                '<span class="kw">START</span><br><br>' +
+                '<span class="kw">IF</span> <span class="var">' + varName + '</span> <span class="op">' + opDisplay + '</span> <span class="val">' + val + '</span> <span class="kw">THEN</span><br>' +
+                '&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">' + ifAction + '</span><br>' +
+                '<span class="kw">ELSE</span><br>' +
+                '&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">' + elseAction + '</span><br>' +
+                '<span class="kw">END IF</span><br><br>' +
+                '<span class="kw">END</span>';
+
+            document.getElementById('buildPseudo').innerHTML = pseudoHtml;
+
+            // Generate Python code
+            // Determine if val is a number or string
+            var pythonVal = val;
+            var testInputType = 'number';
+            if (isNaN(parseFloat(val))) {
+                pythonVal = '"' + val + '"';
+                testInputType = 'text';
+            }
+
+            var pythonHtml =
+                '<span class="var">' + varName + '</span> <span class="op">=</span> <span class="val">' + pythonVal + '</span><br><br>' +
+                '<span class="kw">if</span> <span class="var">' + varName + '</span> <span class="op">' + opDisplay + '</span> <span class="val">' + pythonVal + '</span>:<br>' +
+                '&nbsp;&nbsp;&nbsp;&nbsp;<span class="builtin">print</span>(<span class="str">"' + ifAction + '"</span>)<br>' +
+                '<span class="kw">else</span>:<br>' +
+                '&nbsp;&nbsp;&nbsp;&nbsp;<span class="builtin">print</span>(<span class="str">"' + elseAction + '"</span>)';
+
+            document.getElementById('buildPython').innerHTML = pythonHtml;
+
+            // Show output
+            var outputEl = document.getElementById('buildOutput');
+            outputEl.classList.add('show');
+
+            // Set test input placeholder
+            document.getElementById('buildTestInput').placeholder = 'Enter a ' + testInputType;
+
+            // Hide previous test result
+            var testResult = document.getElementById('buildTestResult');
+            testResult.classList.remove('show');
+            testResult.style.display = 'none';
+
+            markCompleted(5);
+            showToast('Your IF/ELSE code has been created!', 'success');
+            launchConfetti();
+        }
+
+        function testBuildCode() {
+            var varName = document.getElementById('buildVar').value.trim().replace(/[^a-zA-Z0-9_]/g, '_');
+            var op = document.getElementById('buildOp').value;
+            var val = document.getElementById('buildVal').value.trim();
+            var ifAction = document.getElementById('buildIfAction').value.trim();
+            var elseAction = document.getElementById('buildElseAction').value.trim();
+            var testVal = document.getElementById('buildTestInput').value.trim();
+
+            if (!varName || !val || !ifAction || !elseAction) {
+                showToast('Generate your code first!', 'info');
+                return;
+            }
+
+            if (testVal === '') {
+                showToast('Enter a test value!', 'info');
+                return;
+            }
+
+            // Evaluate the condition
+            var conditionMet = false;
+            var testNum = parseFloat(testVal);
+            var valNum = parseFloat(val);
+
+            if (!isNaN(testNum) && !isNaN(valNum)) {
+                // Numeric comparison
+                switch(op) {
+                    case '>=': conditionMet = testNum >= valNum; break;
+                    case '<=': conditionMet = testNum <= valNum; break;
+                    case '>': conditionMet = testNum > valNum; break;
+                    case '<': conditionMet = testNum < valNum; break;
+                    case '==': conditionMet = testNum === valNum; break;
+                }
+            } else {
+                // String comparison (only == makes sense)
+                if (op === '==') {
+                    conditionMet = testVal === val;
+                } else {
+                    // Try numeric anyway
+                    switch(op) {
+                        case '>=': conditionMet = testNum >= valNum; break;
+                        case '<=': conditionMet = testNum <= valNum; break;
+                        case '>': conditionMet = testNum > valNum; break;
+                        case '<': conditionMet = testNum < valNum; break;
+                        default: conditionMet = testVal === val;
+                    }
+                }
+            }
+
+            var resultEl = document.getElementById('buildTestResult');
+            if (conditionMet) {
+                resultEl.textContent = 'IF path: ' + ifAction;
+                resultEl.className = 'test-result show if-path';
+                playSound('correct');
+            } else {
+                resultEl.textContent = 'ELSE path: ' + elseAction;
+                resultEl.className = 'test-result show else-path';
+                playSound('wrong');
+            }
+            resultEl.style.display = 'block';
+        }
+
+        // ===== ENCOURAGING MESSAGES =====
+        // Displayed randomly via toasts during interaction
+        var encouragements = [
+            'You are thinking like a programmer!',
+            'Great thinking!',
+            'Computers make decisions just like this!',
+            'IF/ELSE is everywhere in code!',
+            'You are a conditional statements expert!',
+            'That is exactly how software works!'
+        ];
+
+        function randomEncouragement() {
+            var msg = encouragements[Math.floor(Math.random() * encouragements.length)];
+            showToast(msg, 'encourage');
+        }
+
+        // Show encouragement every 30 seconds of activity
+        setInterval(function() {
+            if (completedSections.size > 0 && completedSections.size < 5) {
+                randomEncouragement();
+            }
+        }, 30000);
+
+        // ===== KEYBOARD ACCESSIBILITY =====
+        // Allow Enter key on inputs to trigger prediction flow
+        scoreInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                var btns = document.querySelectorAll('#predict1 .predict-btn');
+                if (btns.length > 0 && !exampleState[1].prediction) {
+                    showToast('Now make your prediction below!', 'encourage');
+                }
+            }
+        });
+
+        quizInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                var btns = document.querySelectorAll('#predict4 .predict-btn');
+                if (btns.length > 0 && !exampleState[4].prediction) {
+                    showToast('Now make your prediction below!', 'encourage');
+                }
+            }
+        });
+
+        // ===== INITIALIZATION =====
+        // Set initial states and trigger animations
+        window.addEventListener('load', function() {
+            // Trigger scroll animations on already-visible elements
+            setTimeout(function() {
+                document.querySelectorAll('.reveal, .example-section').forEach(function(el) {
+                    var rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight) {
+                        el.classList.add('visible');
+                    }
+                });
+            }, 100);
+
+            // Initial progress
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
